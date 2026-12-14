@@ -5,42 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy for Sorted</title>
 <meta name="description" content="Privacy Policy for Sorted, the self-care rhythm app for Android. Sorted collects no data: everything stays on your phone.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-  :root { --bg:#000; --card:#121214; --text:#F5F2EC; --muted:#A3A1AD; --line:rgba(255,255,255,.08); --accent:#38E07B; }
-  @media (prefers-color-scheme: light) { :root { --bg:#E9E9E6; --card:#fff; --text:#15141A; --muted:#5F5B66; --line:rgba(0,0,0,.08); --accent:#1FB85A; } }
+  /* Sorted's design language: the H3 palette, Outfit, the white NOW card with its dot texture. The font is served from here, so the page itself makes no third-party requests. */
+  @font-face { font-family:"Outfit"; src:url("assets/outfit.ttf") format("truetype"); font-weight:100 900; font-display:swap; }
+  :root { --bg:#000; --card:#121214; --text:#F5F2EC; --muted:#A3A1AD; --line:rgba(255,255,255,.08);
+           --panel:#F2F2F2; --pt:#0C0C10; --pdot:rgba(0,0,0,.075); --t1:#F26A1B; --t2:#4D74FF; --t3:#FFD60A; --done:#38E07B; }
+  @media (prefers-color-scheme: light) { :root { --bg:#E9E9E6; --card:#fff; --text:#15141A; --muted:#5F5B66; --line:rgba(0,0,0,.08);
+           --panel:#111111; --pt:#F2F2F2; --pdot:rgba(255,255,255,.08); --done:#1FB85A; } }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:40px 20px 64px; }
-  h1 { font-size:2rem; line-height:1.2; margin:0 0 6px; }
-  h2 { font-size:1.15rem; margin:36px 0 8px; }
-  p, li { color:var(--text); }
-  .muted { color:var(--muted); font-size:.92rem; }
-  .card { background:var(--card); border-radius:20px; padding:18px 20px; margin:20px 0; }
-  .card p { margin:.3em 0; }
-  ul { padding-left:1.2em; }
-  li { margin:.35em 0; }
-  table { width:100%; border-collapse:collapse; margin:8px 0; font-size:.95rem; }
-  th, td { text-align:left; vertical-align:top; padding:10px 8px; border-bottom:1px solid var(--line); }
-  th { color:var(--muted); font-weight:600; }
-  a { color:var(--accent); }
-  footer { margin-top:48px; }
+  html { scrollbar-width:none; } html::-webkit-scrollbar { display:none; }
+  body { margin:0; background:var(--bg); color:var(--text); font:400 16px/1.6 "Outfit",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:680px; margin:0 auto; padding:36px 18px 56px; }
+  .brand { display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+  .brand img { width:56px; height:56px; border-radius:15px; display:block; }
+  .brand b { font:600 26px/1 "Outfit"; display:block; }
+  .label { font:700 11px/1 "Outfit"; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); display:block; margin-top:6px; }
+  .now { position:relative; overflow:hidden; background:var(--panel); color:var(--pt); border-radius:28px; padding:22px 20px 22px; margin-bottom:30px; }
+  .now::before { content:""; position:absolute; inset:0; background-image:radial-gradient(circle,var(--pdot) 1.1px,transparent 1.5px); background-size:7px 7px; pointer-events:none; }
+  .now .label { color:inherit; opacity:.6; margin:0 0 14px; }
+  .now h1 { font:700 26px/1.15 "Outfit"; letter-spacing:.04em; text-transform:uppercase; margin:0 0 12px; }
+  .now p { margin:0; font-size:16px; opacity:.85; position:relative; }
+  .now .dots { position:absolute; top:20px; right:20px; display:flex; gap:6px; }
+  .now .dots i { width:9px; height:9px; border-radius:50%; display:block; }
+  .meta { color:var(--muted); font-size:14px; margin:-14px 0 28px 4px; }
+  section { margin:0 0 22px; }
+  h2 { font:500 14px/1.3 "Outfit"; color:var(--muted); margin:0 0 8px 4px; }
+  .card { background:var(--card); border-radius:22px; padding:16px 18px; }
+  .card p { margin:0 0 10px; } .card p:last-child, .card ul:last-child, .card table:last-child { margin-bottom:0; }
+  ul { list-style:none; padding:0; margin:0 0 10px; }
+  li { position:relative; padding-left:20px; margin:8px 0; }
+  li::before { content:""; position:absolute; left:2px; top:.62em; width:8px; height:8px; border-radius:50%; background:var(--t2); }
+  li:nth-child(3n+2)::before { background:var(--t1); } li:nth-child(3n+3)::before { background:var(--t3); }
+  table { width:100%; border-collapse:collapse; margin:4px 0 12px; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 6px 10px 0; border-bottom:1px solid var(--line); }
+  tr:last-child td { border-bottom:0; }
+  th { font:700 11px "Outfit"; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  td:first-child { width:42%; font-weight:500; }
+  strong { font-weight:600; }
+  a { color:var(--text); text-decoration-color:var(--done); text-decoration-thickness:2px; text-underline-offset:3px; }
+  footer { margin-top:36px; text-align:center; color:var(--muted); font-size:13px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Privacy Policy for Sorted</h1>
-  <p class="muted">Effective 15 December 2026 · Last updated 15 December 2026</p>
+  <header class="brand">
+    <img src="assets/logo-192.png" alt="Sorted logo" width="56" height="56">
+    <div><b>Sorted</b><span class="label">Privacy policy</span></div>
+  </header>
 
-  <div class="card">
-    <p><strong>The short version:</strong> Sorted collects no data. There is no account, no ads, no analytics and no trackers, and the app has no internet access at all. Everything you put into Sorted stays on your phone, and nothing is ever sent to me or to anyone else.</p>
+  <div class="now">
+    <span class="dots" aria-hidden="true"><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i></span>
+    <span class="label">The short version</span>
+    <h1>Nothing leaves your phone.</h1>
+    <p>Sorted collects no data. There is no account, no ads, no analytics and no trackers, and the app has no internet access at all. Everything you put into Sorted stays on your phone, and nothing is ever sent to me or to anyone else.</p>
   </div>
+  <p class="meta">Privacy Policy for Sorted · Effective 15 December 2026 · Last updated 15 December 2026</p>
 
-  <h2>Who we are</h2>
-  <p>Sorted ("the app") is an Android app for keeping track of self-care routines, like haircuts, nails and sheet changes. It is made by <strong>Samyak-b</strong>, the developer named on the app's Google Play listing ("I", "me" or "the developer" below).</p>
+  <section>
+    <h2>Who we are</h2>
+    <div class="card">
+      <p>Sorted ("the app") is an Android app for keeping track of self-care routines, like haircuts, nails and sheet changes. It is made by <strong>Samyak-b</strong>, the developer named on the app's Google Play listing ("I", "me" or "the developer" below).</p>
   <p>Privacy contact: <a href="mailto:samyak.bhaisare99@gmail.com">samyak.bhaisare99@gmail.com</a></p>
-
-  <h2>What the app keeps, and where</h2>
-  <p>To work, Sorted keeps a few things in its private storage on your phone. Android does not let other apps read this storage. None of it leaves your phone unless you choose one of the backup options described below.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What the app keeps, and where</h2>
+    <div class="card">
+      <p>To work, Sorted keeps a few things in its private storage on your phone. Android does not let other apps read this storage. None of it leaves your phone unless you choose one of the backup options described below.</p>
   <table>
     <tr><th>What</th><th>Why</th></tr>
     <tr><td>Your routines and the dates you log</td><td>To learn your pace and tell you when something is due</td></tr>
@@ -50,41 +84,67 @@
     <tr><td>Reminder history (which reminders were sent, when you tend to respond)</td><td>To send fewer, better-timed reminders</td></tr>
   </table>
   <p>Sorted does not access your contacts, location, files (other than a backup folder you pick yourself), camera, microphone, advertising ID or any account information. If you turn on the app lock, your fingerprint, face or PIN is checked by Android itself; Sorted never sees it.</p>
-
-  <h2>Permissions</h2>
-  <ul>
+    </div>
+  </section>
+  <section>
+    <h2>Permissions</h2>
+    <div class="card">
+      <ul>
     <li><strong>Notifications:</strong> to remind you when a routine is due. You can turn them off at any time.</li>
     <li><strong>Run at startup:</strong> so reminders are set up again after your phone restarts.</li>
     <li><strong>Vibration:</strong> for small haptic feedback when you tap.</li>
   </ul>
   <p>Sorted does not ask for, and does not have, permission to use the internet.</p>
-
-  <h2>Sharing</h2>
-  <p>Sorted does not share, sell or send your data to the developer or to any third party. No data is collected by the developer, so there is nothing to share.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Sharing</h2>
+    <div class="card">
+      <p>Sorted does not share, sell or send your data to the developer or to any third party. No data is collected by the developer, so there is nothing to share.</p>
   <p>Notifications can show a routine's name on your lock screen. You can hide names with "Names in notifications" in Settings, or mark a single routine as Private.</p>
-
-  <h2>Backups</h2>
-  <ul>
+    </div>
+  </section>
+  <section>
+    <h2>Backups</h2>
+    <div class="card">
+      <ul>
     <li><strong>Backups you make:</strong> "Back up now" and the optional weekly copy save a file to a folder you choose on your phone or storage. You can protect it with a password, in which case it is encrypted with AES (GCM mode) using a key made from your password with PBKDF2 (210,000 rounds). Where that file goes after that is up to you.</li>
     <li><strong>Android's own backup:</strong> if you have turned on backup for your phone, Android may include Sorted's routines, settings and reminder history in your device backup. Sorted only allows this when your phone can end-to-end encrypt the backup. Your photo, the app lock and the weekly copy's password are never included. This backup is handled by Google under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>, not by the developer, and the developer cannot access it. You can turn it off in your phone's settings.</li>
   </ul>
+    </div>
+  </section>
+  <section>
+    <h2>Security</h2>
+    <div class="card">
+      <p>Your data stays in the app's private storage, protected by Android's app sandbox. Password-protected backups are encrypted as described above. The optional app lock uses Android's own fingerprint, face or PIN check, and hides the app's content in the recent apps screen.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Keeping and deleting your data</h2>
+    <div class="card">
+      <p>Your data stays on your phone for as long as you keep it there. You can delete a single date or a routine in the app at any time. To delete everything, clear the app's storage in your phone's settings or uninstall the app; this removes all of Sorted's data from your phone. Backup files you saved to your own folders stay there until you delete them. Because the developer never receives any of your data, there is nothing held by the developer to delete.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Children</h2>
+    <div class="card">
+      <p>Sorted is meant for people aged 13 and over. It does not knowingly collect any personal information from anyone, including children.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Changes to this policy</h2>
+    <div class="card">
+      <p>If this policy changes, the new version will be posted on this page with a new "Last updated" date. If Sorted ever starts handling data differently, this page will say so before that version of the app is released.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Contact</h2>
+    <div class="card">
+      <p>Questions about this policy or your privacy in Sorted: <a href="mailto:samyak.bhaisare99@gmail.com">samyak.bhaisare99@gmail.com</a></p>
+    </div>
+  </section>
 
-  <h2>Security</h2>
-  <p>Your data stays in the app's private storage, protected by Android's app sandbox. Password-protected backups are encrypted as described above. The optional app lock uses Android's own fingerprint, face or PIN check, and hides the app's content in the recent apps screen.</p>
-
-  <h2>Keeping and deleting your data</h2>
-  <p>Your data stays on your phone for as long as you keep it there. You can delete a single date or a routine in the app at any time. To delete everything, clear the app's storage in your phone's settings or uninstall the app; this removes all of Sorted's data from your phone. Backup files you saved to your own folders stay there until you delete them. Because the developer never receives any of your data, there is nothing held by the developer to delete.</p>
-
-  <h2>Children</h2>
-  <p>Sorted is meant for people aged 13 and over. It does not knowingly collect any personal information from anyone, including children.</p>
-
-  <h2>Changes to this policy</h2>
-  <p>If this policy changes, the new version will be posted on this page with a new "Last updated" date. If Sorted ever starts handling data differently, this page will say so before that version of the app is released.</p>
-
-  <h2>Contact</h2>
-  <p>Questions about this policy or your privacy in Sorted: <a href="mailto:samyak.bhaisare99@gmail.com">samyak.bhaisare99@gmail.com</a></p>
-
-  <footer class="muted">Sorted · Privacy Policy</footer>
+  <footer>Sorted · Made with love by Samyak</footer>
 </main>
 </body>
 </html>
